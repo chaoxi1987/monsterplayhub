@@ -822,6 +822,85 @@
       }
       .toast.show{ transform:translate(-50%,0); }
 
+      /* ============ MOBILE COMPACT (<=768px): one-glance cards, tight spacing ============
+         Desktop (>1024px) is untouched: 3-column grid, original sizes and spacing.
+         Card columns by width are set in the breakpoint block at the end:
+         phone (<600px) 1 per row, tablet (600-1024px) 2 per row, desktop 3 per row. */
+      @media (max-width:768px){
+        body{ padding:10px 8px 28px; font-size:16px; }
+        .device{ padding:12px 10px 18px; box-shadow:8px 8px 0 var(--ink); }
+        main{ margin-top:22px; }
+        section{ margin-bottom:30px; }
+        .sec-title{ font-size:22px; line-height:1.55; padding:10px 14px; }
+        .sec-num{ font-size:16px; padding:10px 12px; }
+        .sec-desc{ font-size:15px; line-height:1.65; margin:10px 2px 16px; }
+        .sec-count{ margin-left:0; margin-top:8px; }
+        .subgroup{ margin-top:22px; }
+        .subgroup-head{ margin-bottom:12px; }
+        /* --- hero: much smaller so cards appear after a short scroll --- */
+        .screen{ padding:16px 14px 18px; }
+        .hero-kicker{ font-size:11px; margin:0 0 8px; }
+        .hero-title{ font-size:23px; line-height:1.5; margin:0 0 10px; letter-spacing:.02em; }
+        .hero-sub{
+          font-size:14px; line-height:1.6; margin:0 0 14px;
+          display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+        }
+        .hero-nav{ gap:8px; }
+        .chip{ padding:6px 10px; font-size:13px; min-height:38px; box-shadow:3px 3px 0 var(--ink); }
+        .hero-actions{ margin-top:14px; gap:8px; }
+        .hero-act{ padding:8px 12px; font-size:14px; min-height:40px; box-shadow:3px 3px 0 var(--ink); }
+        /* --- cards: tight padding, thin cartridge top + thin colour stripe --- */
+        .grid{ gap:12px; }
+        .cart{ box-shadow:4px 4px 0 var(--ink); }
+        .cart-top{ height:12px; }
+        .cart-top::after{ width:44px; height:6px; }
+        .cart-label{ padding:10px 12px 0; }
+        .stripe{ height:6px; margin-bottom:6px; }
+        .cart-name{ font-size:19px; line-height:1.45; margin:0 0 4px; }
+        .cart-sub{ font-size:12px; line-height:1.5; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        /* --- description: at most 2 lines, then ellipsis --- */
+        .cart-desc{
+          font-size:14px; line-height:1.55; margin:0 0 8px;
+          display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+        }
+        /* --- foot: one flex flow; tags first, domain + open + save share the last row --- */
+        .cart-foot{ padding:0 12px 10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+        .cart-cat{ order:-1; flex:none; white-space:nowrap; margin:0; font-size:11px; padding:2px 6px; }
+        /* --- tags: single line, only key chips (platform + ROM) stay visible --- */
+        .cart-tags{ order:-1; flex:1 1 100%; flex-wrap:nowrap; overflow:hidden; gap:5px; margin:0; }
+        .tag-chip{ white-space:nowrap; font-size:11px; padding:2px 6px; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+        .cart-tags .tag-chip:not(.tag-key){ display:none; }
+        .badge{ flex:none; white-space:nowrap; font-size:11px; padding:3px 7px; margin:0; }
+        .cart-date{ font-size:12px; margin:0; order:14; flex:1 1 100%; }
+        /* --- domain one line with ellipsis; open + save buttons on the same row, shorter --- */
+        .cart-linkrow{ display:contents; }
+        .cart-actions{ display:contents; }
+        .cart-domain{
+          order:10; flex:1 1 calc(100% - 160px); min-width:0;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+          font-size:13px;
+        }
+        .cart-domain wbr{ display:none; }
+        .play-btn{ order:11; flex:none; font-size:14px; padding:5px 10px; min-height:32px; }
+        .btn-star{ order:12; flex:none; padding:4px 8px; min-height:32px; font-size:12px; box-shadow:2px 2px 0 var(--ink); gap:4px; }
+        .btn-star .star{ font-size:14px; }
+        .open-count{ order:13; flex:none; font-size:11px; }
+        .controls{ justify-content:center; }
+      }
+      @media (max-width:480px){
+        .hero-title{ font-size:21px; }
+        .brand{ font-size:26px; }
+      }
+
+      /* ============ GRID BREAKPOINTS: phone 1-up, tablet 2-up, desktop 3-up ============
+         Placed last so it wins over the older 560px / 861px grid rules above. */
+      @media (min-width:600px) and (max-width:1024px){
+        .grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width:599px){
+        .grid{ grid-template-columns:minmax(0, 1fr); }
+      }
+
     </style>
   </head>
   <body>
@@ -1582,9 +1661,9 @@
         if (tags.length) {
           var tw = document.createElement("div");
           tw.className = "cart-tags";
-          tags.forEach(function (tag) {
+          tags.forEach(function (tag, ti) {
             var chip = document.createElement("span");
-            chip.className = "tag-chip" + (tagWarn(tag) ? " warn" : "");
+            chip.className = "tag-chip" + (tagWarn(tag) ? " warn" : "") + ((ti === 0 || /ROM/i.test(tag.en)) ? " tag-key" : "");
             chip.textContent = tag[lang];
             tw.appendChild(chip);
           });
