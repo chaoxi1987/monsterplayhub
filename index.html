@@ -180,6 +180,22 @@
 
       /* toggles (language + skin share the chunky switch look) */
       .toggle-group{ display:flex; flex-direction:column; gap:5px; }
+      /* settings panel: the three toggle groups live here, collapsed by
+         default; the toggle button sits in the top bar. First screen keeps
+         logo + one-line disclaimer + search + hero title. */
+      .settings-toggle{
+        font-family:inherit; font-weight:700; font-size:14px; cursor:pointer;
+        background:var(--yellow); color:var(--ink);
+        border:var(--border); border-radius:6px; box-shadow:var(--shadow-sm);
+        padding:8px 13px; min-height:44px;
+      }
+      .settings-toggle:active{ transform:translate(2px,2px); }
+      #settingsPanel{
+        flex:1 1 100%;
+        display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end;
+        padding-top:6px;
+      }
+      #settingsPanel[hidden]{ display:none; }
       .toggle-label{ font-size:12px; color:#fff; letter-spacing:0; }
       .lang-toggle, .skin-toggle{
         display:flex; gap:0;
@@ -249,7 +265,7 @@
       .search-field input{
         flex:1; min-width:0; border:0; outline:none;
         font-family:inherit; font-size:16px; font-weight:700; color:var(--ink);
-        background:transparent; padding:10px 8px;
+        background:transparent; padding:10px 8px; min-height:44px; box-sizing:border-box;
       }
       .search-field input::placeholder{ color:rgba(17,17,17,.45); }
       .search-go, .search-clear{
@@ -654,7 +670,7 @@
         display:inline-flex; align-items:center; gap:6px;
         background:#fff; color:var(--ink);
         border:2.5px solid var(--ink); border-radius:4px; box-shadow:3px 3px 0 var(--ink);
-        padding:7px 12px; min-height:44px;
+        padding:8px 12px; min-height:44px; min-width:44px; box-sizing:border-box;
         transition:transform .06s, box-shadow .06s;
       }
       .btn-star:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--ink); }
@@ -763,7 +779,7 @@
         box-shadow:var(--shadow-sm); margin-top:10px; padding:16px; text-align:center;
       }
       .wechat-panel.open{ display:block; }
-      .wechat-panel img{ width:196px; height:196px; image-rendering:pixelated; border:3px solid var(--ink); }
+      .wechat-panel img{ width:170px; height:170px; display:block; image-rendering:pixelated; border:3px solid var(--ink); }
       .wechat-panel p{ margin:10px 0 12px; font-size:14px; line-height:1.7; }
       .btn-copy{
         font-family:inherit; font-weight:700; font-size:15px; cursor:pointer;
@@ -882,7 +898,7 @@
         }
         .cart-domain wbr{ display:none; }
         .play-btn{ order:11; flex:none; font-size:14px; padding:5px 10px; min-height:32px; }
-        .btn-star{ order:12; flex:none; padding:4px 8px; min-height:32px; font-size:12px; box-shadow:2px 2px 0 var(--ink); gap:4px; }
+        .btn-star{ order:12; flex:none; padding:8px 12px; min-height:44px; min-width:44px; font-size:12px; box-shadow:2px 2px 0 var(--ink); gap:4px; }
         .btn-star .star{ font-size:14px; }
         .open-count{ order:13; flex:none; font-size:11px; }
         .controls{ justify-content:center; }
@@ -910,29 +926,32 @@
       <div class="topbar">
         <span class="led" aria-hidden="true"></span>
         <span class="power-label px">POWER</span>
-        <img class="brand-logo" src="logo.webp" alt="Monster Play Hub — blue pixel slime logo" width="54" height="54" />
+        <img class="brand-logo" src="logo-small.webp" alt="Monster Play Hub — blue pixel slime logo" width="54" height="54" />
         <a class="brand px" href="#/" aria-label="Monster Play Hub — 精灵游乐场"><span class="brand-en">MONSTER PLAY <span class="hub">HUB</span></span><span class="brand-zh">精灵<span class="hub">游乐场</span></span></a>
         <span class="domain-plate">monsterplayhub.com</span>
+        <button type="button" class="settings-toggle px" id="settingsToggle" aria-expanded="false" aria-controls="settingsPanel">⚙ <span data-i18n="settingsBtn">SETTINGS</span></button>
         <span class="spacer"></span>
-        <div class="toggle-group">
-          <span class="toggle-label px" data-i18n="soundLabel">SOUND</span>
-          <div class="sound-toggle" role="group" aria-label="Sound / 音效">
-            <button type="button" id="sound-on" aria-pressed="true">♪ <span data-i18n="soundOn">ON</span></button>
-            <button type="button" id="sound-off" aria-pressed="false"><span data-i18n="soundOff">OFF</span></button>
+        <div id="settingsPanel" hidden>
+          <div class="toggle-group">
+            <span class="toggle-label px" data-i18n="soundLabel">SOUND</span>
+            <div class="sound-toggle" role="group" aria-label="Sound / 音效">
+              <button type="button" id="sound-on" aria-pressed="true">♪ <span data-i18n="soundOn">ON</span></button>
+              <button type="button" id="sound-off" aria-pressed="false"><span data-i18n="soundOff">OFF</span></button>
+            </div>
           </div>
-        </div>
-        <div class="toggle-group">
-          <span class="toggle-label px" data-i18n="skinLabel">SKIN</span>
-          <div class="skin-toggle" role="group" aria-label="Skin / 皮肤">
-            <button type="button" id="skin-gba" aria-pressed="true"><span class="skin-dot dot-gba" aria-hidden="true"></span><span data-i18n="skinGba">GBA Red</span></button>
-            <button type="button" id="skin-violet" aria-pressed="false"><span class="skin-dot dot-violet" aria-hidden="true"></span><span data-i18n="skinViolet">Indigo + Mustard</span></button>
+          <div class="toggle-group">
+            <span class="toggle-label px" data-i18n="skinLabel">SKIN</span>
+            <div class="skin-toggle" role="group" aria-label="Skin / 皮肤">
+              <button type="button" id="skin-gba" aria-pressed="true"><span class="skin-dot dot-gba" aria-hidden="true"></span><span data-i18n="skinGba">GBA Red</span></button>
+              <button type="button" id="skin-violet" aria-pressed="false"><span class="skin-dot dot-violet" aria-hidden="true"></span><span data-i18n="skinViolet">Indigo + Mustard</span></button>
+            </div>
           </div>
-        </div>
-        <div class="toggle-group">
-          <span class="toggle-label px" data-i18n="langLabel">LANG</span>
-          <div class="lang-toggle" role="group" aria-label="Language / 语言">
-            <button type="button" id="btn-zh" aria-pressed="false">中文</button>
-            <button type="button" id="btn-en" aria-pressed="true">English</button>
+          <div class="toggle-group">
+            <span class="toggle-label px" data-i18n="langLabel">LANG</span>
+            <div class="lang-toggle" role="group" aria-label="Language / 语言">
+              <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+              <button type="button" id="btn-en" aria-pressed="true">English</button>
+            </div>
           </div>
         </div>
       </div>
@@ -946,7 +965,7 @@
       <form class="searchbar" id="searchForm" role="search">
         <label class="search-field">
           <span class="mag" aria-hidden="true">⌕</span>
-          <input type="search" id="searchInput" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search by site name — e.g. PokéRogue, Showdown…" />
+          <input type="search" id="searchInput" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search by site name — e.g. PokéRogue" />
         </label>
         <button type="submit" class="search-go px" data-i18n="searchBtn">SEARCH</button>
         <a class="search-clear" href="#/sitemap" data-i18n="sitemapLink">Sitemap</a>
@@ -1110,7 +1129,7 @@
               <span class="go copy">QR / Copy</span>
             </button>
             <div class="wechat-panel" id="wechatPanel">
-              <img src="data:image/png;base64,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" alt="QR code for monsterplayhub.com — scan with WeChat / monsterplayhub.com 的二维码，用微信扫一扫打开" width="196" height="196" />
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMCAIAAABGWwIdAAAHl0lEQVR4nO3dQY4jRRRFUQr1RpDYF2tjX0gsJZn0FBRSf37fSJ+zADttV13F5Cm+nuf5BaDq15/9AAD/RaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSvk290O+//TH1Utf56+8/R17n5Duceq8pm89c+xs7+Vy1Z9409bs7SQFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJA2tt07UdudnZjaXtnl/bjNrVztc9VsbhKdpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkhb3e6d2NwE3bjPmtrT1e7Lq+3Xas/81v+LE05SQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpOW2e3RM7ddqW8ITtf3aJ3OSAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIM12b8nUvWmbO7jNu97g3zhJAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkJbb7r31vrPNrdwn7/umntk9gB1OUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaStbvdqO69Nm1u52s5rcwN44ybxk/8vTjhJAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkPb1PM/Pfga+u3GXd+LGPd2JG3+LGzlJAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkDa23avdK1d7nROb27Ta7mzqs9c+15Ta3+Hm9+wkBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQFru3r23bpQ2t2m1DeCNu7y3bj9vfC8nKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJW793bVNu4bapt3DbVtpZTbvxctnvARxApIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSAtG+bb3bjpqx2r9zm9urGz1V75tpvWrsr8ISTFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWlj9+5N2dxenahtwTbduFu88Xs+ceP349494COIFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQNrYvXs37qE27xd7665q09Qz1/Z9td+i9v04SQFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJA2tt2r3Qs2tS2q3St343vdqLZf21T7XE5SQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpI1t96bceN/ZjTu4zfeq3Tl44uR5at/hps3P7iQFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAWm67V9twTe3Opt5rSm0nWNumndjcbNa+w83/CycpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0nLbvSlTu6GpzdTm85zY3J3deC/hjXcFnrjxczlJAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkPb1PM/IC924Cfrk56ltAKds7vtO1H6vE7VndpIC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgbWy7d6J219tb91C1HWVtI3nird/Pjf87TlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkvfbevc175W7cAJ745N+rtiU8UbtzcIqTFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWmr9+59ss0NYO29Tty4f6w9c22TOPX9OEkBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQ9m3qhW68p2zKyUapdofdJ+/XNtV2lLV93wknKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtLGtnsnaruqE7Ud0+Z3WNuUTT3PW7eNU2r7PicpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0la3eyc2N0G1O+M236u2Aaw98wm7zh1OUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaTltntvNbVfu3EDOPXMm89j19nhJAWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCa7d6Szc3U1AawtuHa3AmeqH2Htb+xqfdykgLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSDt63mekReq7Zim1PZQJzY3brXPXuNv/sc5SQFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJC2eu/eW/dZJ6b2UG/d3NWe58SNv9cU9+4BfCdSQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaWP37gH8H5ykgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSPsH0nZNQQu9CNgAAAAASUVORK5CYII=" alt="QR code for monsterplayhub.com — scan with WeChat / monsterplayhub.com 的二维码，用微信扫一扫打开" width="170" height="170" />
               <p>Scan with WeChat to open monsterplayhub.com,<br />or copy the link and paste it into WeChat.<br />用微信「扫一扫」打开，或复制链接粘贴到微信里发送。</p>
               <button class="btn-copy" type="button" data-copy-link>⧉ Copy link / 复制链接</button>
             </div>
@@ -1202,9 +1221,10 @@
           soundOff: "OFF",
           pending: "⏳ TO CHECK",
           langLabel: "LANG",
+          settingsBtn: "SETTINGS",
           skinGba: "GBA Red",
           skinViolet: "Indigo + Mustard",
-          searchPh: "Search by site name — e.g. PokéRogue, Showdown…",
+          searchPh: "Search by site name — e.g. PokéRogue",
           searchBtn: "SEARCH",
           sitemapLink: "Sitemap",
           homeCrumb: "Home",
@@ -1214,7 +1234,7 @@
           searchTitle: "SEARCH RESULTS",
           searchFor: "Results for",
           searchNone: "No site matches that name yet. Try a shorter word — or browse a category below.",
-          searchHint: "Type a site name above and press SEARCH. Search covers every name in the directory, in English and Chinese.",
+          searchHint: "Type to search",
           sitemapTitle: "SITEMAP",
           sitemapDesc: "Every page on this site, and every link in the directory — the full structure at a glance.",
           mapPages: "PAGES",
@@ -1223,6 +1243,7 @@
           prevPage: "◀ PREV",
           nextPage: "NEXT ▶",
           allCats: "ALL CATEGORIES",
+          chooseCat: "Choose a category",
           blogsTitle: "FEATURED BLOGS",
           blogsNote: "Hand-picked blogs worth following — first up, a Chinese-language specialist in Pokémon ROM hacks.",
           dpadLbl: "◀ ▶ CATEGORY · ▲ ▼ SCROLL",
@@ -1269,9 +1290,10 @@
           soundOff: "关",
           pending: "⏳ 待核验",
           langLabel: "语言",
+          settingsBtn: "设置",
           skinGba: "GBA 红",
           skinViolet: "靛紫 + 芥末黄",
-          searchPh: "搜站名 — 比如 PokéRogue、对战模拟器…",
+          searchPh: "搜站名，如 PokéRogue",
           searchBtn: "搜索",
           sitemapLink: "站点地图",
           homeCrumb: "首页",
@@ -1281,7 +1303,7 @@
           searchTitle: "搜索结果",
           searchFor: "搜索",
           searchNone: "还没有叫这个名字的站。换个短一点的词试试 — 或者从下面的分类里逛。",
-          searchHint: "在上面输入站名，按「搜索」。中英文站名都能搜，覆盖全站目录。",
+          searchHint: "输入关键词搜索",
           sitemapTitle: "站点地图",
           sitemapDesc: "本站的每一个页面、目录里的每一条链接 — 整个结构一眼看清。",
           mapPages: "全部页面",
@@ -1290,6 +1312,7 @@
           prevPage: "◀ 上一页",
           nextPage: "下一页 ▶",
           allCats: "全部分类",
+          chooseCat: "请选择分类",
           blogsTitle: "精品博客",
           blogsNote: "我们挑出来的好博客 — 第一个是专门做口袋妖怪改版的中文博客。",
           dpadLbl: "◀ ▶ 切分类 · ▲ ▼ 滚动",
@@ -1569,6 +1592,7 @@
         var h = (location.hash || "#/").replace(/^#\/?/, "");
         var parts = h.split("/");
         if (parts[0] === "cat" && parts[1]) return { name: "cat", id: parts[1] };
+        if (parts[0] === "cat") return { name: "catIndex" };
         if (parts[0] === "search") return { name: "search" };
         if (parts[0] === "sitemap") return { name: "sitemap" };
         return { name: "home" };
@@ -1876,6 +1900,36 @@
         main.appendChild(pagerNav(route, t));
       }
 
+      /* #/cat with no subcategory: prompt to choose one instead of
+         silently re-rendering the home view. */
+      function viewCatIndex(main, t) {
+        main.appendChild(pageBar(t.allCats, t));
+        var section = document.createElement("section");
+        var head = document.createElement("div");
+        head.className = "sec-head";
+        var num = document.createElement("span");
+        num.className = "sec-num px"; num.textContent = "▦";
+        var title = document.createElement("h2");
+        title.className = "sec-title px"; title.textContent = t.allCats;
+        head.appendChild(num); head.appendChild(title);
+        section.appendChild(head);
+        var box = document.createElement("div");
+        box.className = "empty-box";
+        var p = document.createElement("p"); p.textContent = t.chooseCat;
+        var cats = document.createElement("div"); cats.className = "hero-nav";
+        SECTIONS.forEach(function (sec, i) {
+          var a = document.createElement("a");
+          a.className = "chip"; a.href = "#/cat/" + sec.id;
+          var sq = document.createElement("span");
+          sq.className = "sq " + STRIPES[i % 3];
+          a.appendChild(sq); a.appendChild(document.createTextNode(sec.title[lang]));
+          cats.appendChild(a);
+        });
+        box.appendChild(p); box.appendChild(cats);
+        section.appendChild(box);
+        main.appendChild(section);
+      }
+
       function viewSearch(main, t) {
         var input = document.getElementById("searchInput");
         var q = (input.value || "").trim().toLowerCase();
@@ -2067,6 +2121,13 @@
 
         var route = parseRoute();
         var isHome = route.name === "home";
+        /* document.title follows the route (home keeps the full site title) */
+        var HOME_TITLE = "Monster Play Hub — Play Monster Fan Games Online | Browser Games, ROM Hacks & Battle Simulators";
+        if (isHome) document.title = HOME_TITLE;
+        else if (route.name === "cat") { var cs = sectionById(route.id) || SECTIONS[0]; document.title = cs.title[lang] + " — Monster Play Hub"; }
+        else if (route.name === "catIndex") document.title = t.allCats + " — Monster Play Hub";
+        else if (route.name === "search") document.title = t.searchTitle + " — Monster Play Hub";
+        else if (route.name === "sitemap") document.title = t.sitemapTitle + " — Monster Play Hub";
         document.getElementById("heroScreen").style.display = isHome ? "" : "none";
 
         /* hero nav chips (home) */
@@ -2105,6 +2166,7 @@
         var main = document.getElementById("catalog");
         main.innerHTML = "";
         if (route.name === "cat") viewCategory(main, t, route);
+        else if (route.name === "catIndex") viewCatIndex(main, t);
         else if (route.name === "search") viewSearch(main, t);
         else if (route.name === "sitemap") viewSitemap(main, t);
         else viewHome(main, t);
@@ -2124,6 +2186,16 @@
       document.getElementById("skin-violet").addEventListener("click", function () { setSkin("violet"); });
       document.getElementById("sound-on").addEventListener("click", function () { setSound(true); });
       document.getElementById("sound-off").addEventListener("click", function () { setSound(false); });
+
+      /* settings panel: collapsed by default; the toggle opens/closes it.
+         The three toggle groups keep their own bindings — only their
+         position in the DOM changed. */
+      document.getElementById("settingsToggle").addEventListener("click", function () {
+        var panel = document.getElementById("settingsPanel");
+        var open = panel.hasAttribute("hidden");
+        if (open) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+        document.getElementById("settingsToggle").setAttribute("aria-expanded", open ? "true" : "false");
+      });
 
       /* search: submit or live typing routes to the search view */
       var searchInput = document.getElementById("searchInput");
